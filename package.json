@@ -1,0 +1,17 @@
+{
+  "name": "new-world-order",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Online multiplayer geopolitical strategy board game on a hex globe",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "simulate": "node tools/simulate.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

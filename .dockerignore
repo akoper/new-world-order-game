@@ -1,0 +1,6 @@
+node_modules
+data
+tools
+*.docx
+~$*
+.git

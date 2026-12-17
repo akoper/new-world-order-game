@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New World Order</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Login / register -->
+  <section id="auth-screen" class="screen" hidden>
+    <div class="auth-box">
+      <h1>New World Order</h1>
+      <p class="tagline">Lead a nation. Balance guns, butter, spies and diplomacy. Shape the world.</p>
+      <form id="auth-form">
+        <label>Username <input name="username" autocomplete="username" required minlength="3" maxlength="20"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <div class="row">
+          <button type="submit" data-mode="login">Log in</button>
+          <button type="submit" data-mode="register" class="secondary">Create account</button>
+        </div>
+        <p id="auth-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby-screen" class="screen" hidden>
+    <header class="lobby-header">
+      <h1>New World Order</h1>
+      <div><span id="lobby-user"></span> <button id="logout-btn" class="secondary small">Log out</button></div>
+    </header>
+    <div class="lobby-body">
+      <div class="lobby-col">
+        <h2>Games</h2>
+        <div id="game-list"></div>
+      </div>
+      <div class="lobby-col">
+        <h2>Create a game</h2>
+        <form id="create-form" class="panel">
+          <label>Game name <input name="name" maxlength="40" placeholder="My world"></label>
+          <label>Your country's name <input name="countryName" maxlength="30" placeholder="e.g. United Federation"></label>
+          <label>Your government <select name="gov" class="gov-select"></select></label>
+          <p class="gov-desc small-text"></p>
+          <div class="grid2">
+            <label>Players <select name="maxPlayers"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+            <label>Computer countries <select name="aiDensity"><option value="few">Few, larger</option><option value="normal" selected>Normal</option><option value="many">Many, smaller</option></select></label>
+            <label>Land <select name="land"><option value="low">Mostly ocean</option><option value="normal" selected>Normal</option><option value="high">Lots of land</option></select></label>
+            <label>Game length <select name="maxTurns"><option value="15">15 years</option><option value="20">20 years</option><option value="25" selected>25 years</option><option value="35">35 years</option></select></label>
+            <label>Time per turn <select name="turnSeconds"><option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option><option value="86400">1 day</option></select></label>
+            <label>Domination victory <select name="dominationPct"><option value="">Automatic</option><option value="0.3">30% of land</option><option value="0.4">40% of land</option><option value="0.5">50% of land</option></select></label>
+          </div>
+          <label class="check"><input type="checkbox" name="fillBots" checked> Fill empty seats with computer players when the game starts</label>
+          <button type="submit">Create game</button>
+          <p id="create-error" class="error"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section id="game-screen" class="screen" hidden>
+    <header id="topbar">
+      <button id="back-btn" class="secondary small" title="Back to lobby">&larr; Lobby</button>
+      <strong id="game-name"></strong>
+      <span id="year-label"></span>
+      <span id="countdown"></span>
+      <span id="ready-chips"></span>
+      <span class="spacer"></span>
+      <span id="save-state" class="small-text"></span>
+      <button id="submit-btn">Submit orders</button>
+    </header>
+    <aside id="left-pane"></aside>
+    <main id="map-wrap">
+      <canvas id="map"></canvas>
+      <div id="map-tools">
+        <button data-mode="political" class="active">Political</button>
+        <button data-mode="relations">Allies &amp; enemies</button>
+        <button data-mode="government">Governments</button>
+        <button data-mode="terrain">Terrain</button>
+        <button id="zoom-in" title="Zoom in">+</button>
+        <button id="zoom-out" title="Zoom out">&minus;</button>
+      </div>
+      <div id="mode-banner" hidden></div>
+      <div id="hex-info" hidden></div>
+      <div id="winner-banner" hidden></div>
+    </main>
+    <aside id="right-pane">
+      <nav class="tabs">
+        <button data-tab="world" class="active">World</button>
+        <button data-tab="report">Last year</button>
+        <button data-tab="help">How to play</button>
+      </nav>
+      <div id="tab-content"></div>
+      <div id="dice-pane">
+        <div class="dice-head"><strong>Battle dice</strong> <span id="dice-count" class="small-text"></span>
+          <button id="dice-replay" class="secondary small">Replay</button></div>
+        <div id="dice-stage"><p class="small-text">Battles from last year appear here.</p></div>
+      </div>
+    </aside>
+  </section>
+
+  <div id="modal-backdrop" hidden><div id="modal"></div></div>
+  <div id="toast" hidden></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
